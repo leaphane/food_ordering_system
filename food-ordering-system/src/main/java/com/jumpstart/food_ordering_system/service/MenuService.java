@@ -2,19 +2,22 @@ package com.jumpstart.food_ordering_system.service;
 
 import com.jumpstart.food_ordering_system.dto.MenuDto;
 import com.jumpstart.food_ordering_system.entity.Menu;
+import com.jumpstart.food_ordering_system.exception.CategoryNotFoundException;
 import com.jumpstart.food_ordering_system.exception.ConflictException;
 import com.jumpstart.food_ordering_system.repository.MenuRepository;
 import com.jumpstart.food_ordering_system.response.Response;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
-
+@Service
 public class MenuService {
 
     @Autowired
     private MenuRepository menuRepo ;
 
-    public boolean createMenu(MenuDto dto){
+    Response<MenuDto> createMenu(MenuDto dto){
 
         if(menuRepo.findById(dto.getName()).isPresent()){
 
@@ -22,18 +25,26 @@ public class MenuService {
 
         }
         menuRepo.save(new Menu(dto.getName(), dto.getDescription(), dto.getPrice(), dto.getImageUrl()));
-        return true;
+        return Response.success("New menu created successfully", dto);
     }
-    public List<Menu> getAllMenus(){
 
-        return menuRepo.findAll();
+    public Response<List<MenuDto>> getAllMenus(){
+
+        List<MenuDto> menuDtoList = new ArrayList<>();
+
+        for(Menu item :menuRepo.findAll()){
+
+            menuDtoList.add(new MenuDto(item.getName(), item.getDescription(), item.getPrice(), item.getImageUrl()));
+        }
+        return Response.success("All menus", menuDtoList);
     }
-    public MenuDto getMenuById(Long id){
+    public Response<MenuDto> getMenuById(Long id){
 
         if(menuRepo.findById(id).isPresent()){
 
             Menu menu = menuRepo.findById(id).get();
-            return new MenuDto(menu.getName(), menu.getDescription(), menu.getPrice(), menu.getImageUrl())
+            return Response.success("Menu", new MenuDto(menu.getName(), menu.getDescription(), menu.getPrice(), menu.getImageUrl()));
         }
+        throw new CategoryNotFoundException("Category of id " + id + " was not found");
     }
 }
