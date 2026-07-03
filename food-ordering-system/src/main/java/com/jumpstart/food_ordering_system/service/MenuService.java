@@ -17,7 +17,7 @@ public class MenuService {
     @Autowired
     private MenuRepository menuRepo ;
 
-    Response<MenuDto> createMenu(MenuDto dto){
+    public Response<MenuDto> createMenu(MenuDto dto){
 
         if(menuRepo.findById(dto.getName()).isPresent()){
 

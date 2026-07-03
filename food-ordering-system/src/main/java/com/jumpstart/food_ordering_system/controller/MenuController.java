@@ -22,8 +22,6 @@ public class MenuController {
     @PostMapping
     public ResponseEntity<Response<MenuDto>> create(@RequestBody @Valid MenuDto dto) {
 
-
-
         return ResponseEntity.ok(menuService.createMenu(dto));
     }
 
