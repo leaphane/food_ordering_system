@@ -3,7 +3,7 @@ package com.jumpstart.food_ordering_system.service;
 import com.jumpstart.food_ordering_system.dto.MenuDto;
 import com.jumpstart.food_ordering_system.entity.Menu;
 import com.jumpstart.food_ordering_system.exception.CategoryNotFoundException;
-import com.jumpstart.food_ordering_system.exception.ConflictException;
+import com.jumpstart.food_ordering_system.exception.DataIntegrityViolationException;
 import com.jumpstart.food_ordering_system.repository.MenuRepository;
 import com.jumpstart.food_ordering_system.response.Response;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,7 +21,7 @@ public class MenuService {
 
         if(menuRepo.findById(dto.getName()).isPresent()){
 
-            throw new ConflictException("Name already exist");
+            throw new DataIntegrityViolationException("Name already exist");
 
         }
         menuRepo.save(new Menu(dto.getName(), dto.getDescription(), dto.getPrice(), dto.getImageUrl()));
