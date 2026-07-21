@@ -35,14 +35,18 @@ public class MenuService {
 
         if(category_id == null){
 
-            for(Menu item :menuRepo.findAll()){
+            List<Menu> lstMenu = menuRepo.findAll();
+
+            for(Menu item :lstMenu){
 
                 allItemsList.add(new MenuDto(item.getName(), item.getDescription(), item.getPrice(), item.getImageUrl()));
             }
             return Response.success("All menus", allItemsList);
         }
         else {
-            for(Menu item :menuRepo.findByCategory_id(Integer.parseInt(category_id))){
+            List<Menu> lstFilterMenu = menuRepo.findByCategory_id(Integer.parseInt(category_id));
+
+            for(Menu item : lstFilterMenu){
 
                 categoryList.add(new MenuDto(item.getName(), item.getDescription(), item.getPrice(), item.getImageUrl()));
             }
