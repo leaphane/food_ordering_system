@@ -6,7 +6,7 @@
   </component>
   <component name="DBNavigator.Project.DataEditorManager">
     <record-view-column-sorting-type value="BY_INDEX" />
-    <value-preview-text-wrapping value="true" />
+    <value-preview-text-wrapping value="false" />
     <value-preview-pinned value="false" />
   </component>
   <component name="DBNavigator.Project.DatabaseAssistantManager">
@@ -30,7 +30,9 @@
       <console name="Connection" type="STANDARD" schema="mysql" session="Main" />
     </connection>
     <connection id="7115c16c-d24d-4ce1-b3bb-b59bba4d8904">
-      <console name="Connection 1" type="STANDARD" schema="food_ordering_db" session="Main" />
+      <console name="Connection 1" type="STANDARD" schema="food_ordering_db" session="Main"><![CDATA[INSERT INTO menus (name, description, price, image_url, category_id) VALUES
+    ('veggie Burger',   'vegiterian burger', 49.99, 'https://placehold.co/300',3 ),
+    ('4 in 1 Pizza', '4 toppings pizza',       99.50, 'https://placehold.co/300', 2);]]></console>
     </connection>
   </component>
   <component name="DBNavigator.Project.DatabaseEditorStateManager">
@@ -44,9 +46,13 @@
     <connection id="7115c16c-d24d-4ce1-b3bb-b59bba4d8904" />
   </component>
   <component name="DBNavigator.Project.DatasetFilterManager">
+    <filter-actions connection-id="7115c16c-d24d-4ce1-b3bb-b59bba4d8904" dataset="food_ordering_db.menus" active-filter-id="EMPTY_FILTER" />
     <filter-actions connection-id="7115c16c-d24d-4ce1-b3bb-b59bba4d8904" dataset="food_ordering_db.food_categories_seq" active-filter-id="" />
     <filter-actions connection-id="7115c16c-d24d-4ce1-b3bb-b59bba4d8904" dataset="food_ordering_db.food_categories" active-filter-id="EMPTY_FILTER" />
     <filter-actions connection-id="7115c16c-d24d-4ce1-b3bb-b59bba4d8904" dataset="food_ordering_db.category" active-filter-id="EMPTY_FILTER" />
+  </component>
+  <component name="DBNavigator.Project.ExecutionManager">
+    <retain-sticky-names value="false" />
   </component>
   <component name="DBNavigator.Project.ObjectQuickFilterManager">
     <last-used-operator value="EQUAL" />
@@ -688,5 +694,9 @@
         </visibility-settings>
       </environment>
     </general-settings>
+  </component>
+  <component name="DBNavigator.Project.StatementExecutionManager">
+    <execution-variables />
+    <execution-variable-types />
   </component>
 </project>

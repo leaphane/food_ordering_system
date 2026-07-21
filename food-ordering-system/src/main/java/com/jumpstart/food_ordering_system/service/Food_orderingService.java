@@ -3,6 +3,8 @@ import com.jumpstart.food_ordering_system.dto.CreateCategoryDTO;
 import com.jumpstart.food_ordering_system.dto.Food_categoriesDTO;
 import com.jumpstart.food_ordering_system.entity.Food_categories;
 import com.jumpstart.food_ordering_system.exception.CategoryNotFoundException;
+import com.jumpstart.food_ordering_system.exception.GenericException;
+import com.jumpstart.food_ordering_system.repository.MenuRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import com.jumpstart.food_ordering_system.repository.Food_orderingRepo;
 import org.springframework.stereotype.Service;
@@ -13,13 +15,13 @@ import java.util.List;
 public class Food_orderingService {
 
     @Autowired
-    private Food_orderingRepo repo;//Inject CategoryRepository
+    private Food_orderingRepo food_repo;//Inject CategoryRepository
 
     public Food_categoriesDTO food_order(int id){
 
-        if(repo.findById(id).isPresent()){ //check category of the given id
+        if(food_repo.findById(id).isPresent()){ //check category of the given id
 
-            Food_categories foodCategory = repo.findById(id).get();
+            Food_categories foodCategory = food_repo.findById(id).get();
 
             return  new Food_categoriesDTO( id, foodCategory.getName()); // return a new dto object with the id and name
 
@@ -31,13 +33,11 @@ public class Food_orderingService {
 
     public List<Food_categories> getAllCategories(){
 
-        if(!repo.findAll().isEmpty()){
-            return repo.findAll();// List of all food categories
-        }
-        else {
-            return null; // return null if the list is empty
-
-        }
+            if (!food_repo.findAll().isEmpty()) {
+                return food_repo.findAll();// List of all food categories
+            } else {
+                throw new GenericException("List of categories is empty"); // return null if the list is empty
+            }
 
     }
 
@@ -45,7 +45,7 @@ public class Food_orderingService {
 
        try{
 
-           repo.save(new Food_categories(categoryDTO.getName()));
+           food_repo.save(new Food_categories(categoryDTO.getName()));
            return true;
 
        }
@@ -58,7 +58,7 @@ public class Food_orderingService {
 
         try{
 
-            repo.deleteById(Long.parseLong(id));
+            food_repo.deleteById(Long.parseLong(id));
             return true;
 
         }
@@ -72,11 +72,11 @@ public class Food_orderingService {
     public boolean updateCategory(String id, CreateCategoryDTO categoryDTO) {
         try {
 
-            if (repo.findById(Integer.parseInt(id)).isPresent()) {
+            if (food_repo.findById(Integer.parseInt(id)).isPresent()) {
 
-                Food_categories foodCategories = repo.findById(Integer.parseInt(id)).get();
+                Food_categories foodCategories = food_repo.findById(Integer.parseInt(id)).get();
                 foodCategories.setName(categoryDTO.getName());
-                repo.save(foodCategories);
+                food_repo.save(foodCategories);
 
                 return true;
             }

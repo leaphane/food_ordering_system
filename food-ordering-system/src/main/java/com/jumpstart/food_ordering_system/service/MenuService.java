@@ -15,7 +15,7 @@ import java.util.List;
 public class MenuService {
 
     @Autowired
-    private MenuRepository menuRepo ;
+    private MenuRepository menuRepo;
 
     public Response<MenuDto> createMenu(MenuDto dto){
 
@@ -28,21 +28,32 @@ public class MenuService {
         return Response.success("New menu created successfully", dto);
     }
 
-    public Response<List<MenuDto>> getAllMenus(){
+    public Response<List<MenuDto>> getAllMenus(String category_id){
 
-        List<MenuDto> menuDtoList = new ArrayList<>();
+        List<MenuDto> allItemsList = new ArrayList<>();
+        List<MenuDto> categoryList = new ArrayList<>();
 
-        for(Menu item :menuRepo.findAll()){
+        if(category_id == null){
 
-            menuDtoList.add(new MenuDto(item.getName(), item.getDescription(), item.getPrice(), item.getImageUrl()));
+            for(Menu item :menuRepo.findAll()){
+
+                allItemsList.add(new MenuDto(item.getName(), item.getDescription(), item.getPrice(), item.getImageUrl()));
+            }
+            return Response.success("All menus", allItemsList);
         }
-        return Response.success("All menus", menuDtoList);
+        else {
+            for(Menu item :menuRepo.findByCategory_id(Integer.parseInt(category_id))){
+
+                categoryList.add(new MenuDto(item.getName(), item.getDescription(), item.getPrice(), item.getImageUrl()));
+            }
+            return Response.success("All menus", categoryList);
+        }
     }
-    public Response<MenuDto> getMenuById(Long id){
+    public Response<MenuDto> getMenuById(String id){
 
         if(menuRepo.findById(id).isPresent()){
 
-            Menu menu = menuRepo.findById(id).get();
+            Menu menu = menuRepo.findById(Integer.parseInt(id)).get();
             return Response.success("Menu", new MenuDto(menu.getName(), menu.getDescription(), menu.getPrice(), menu.getImageUrl()));
         }
         throw new CategoryNotFoundException("Category of id " + id + " was not found");

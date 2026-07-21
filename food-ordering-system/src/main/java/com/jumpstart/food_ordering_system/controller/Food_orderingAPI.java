@@ -24,8 +24,6 @@ public class Food_orderingAPI {
 
         return Response.success( "Success",food_category);
 
-        //else return ResponseEntity.badRequest().body("Food id does not exist");
-
     }
     @GetMapping()
     public Response<List<Food_categories>> getAllFoodCategories(){

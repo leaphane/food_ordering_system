@@ -1,5 +1,4 @@
 package com.jumpstart.food_ordering_system.controller;
-
 import com.jumpstart.food_ordering_system.dto.MenuDto;
 import com.jumpstart.food_ordering_system.response.Response;
 import com.jumpstart.food_ordering_system.service.MenuService;
@@ -26,15 +25,18 @@ public class MenuController {
     }
 
     @GetMapping
-    public ResponseEntity<Response<List<MenuDto>>> all() {
-        return ResponseEntity.ok(menuService.getAllMenus());
+    public ResponseEntity<Response<List<MenuDto>>> all(@RequestParam(required = false) String categoryId ) {
+
+        return ResponseEntity.ok(menuService.getAllMenus(categoryId));
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<Response<MenuDto>> byId(
-            @PathVariable Long id) {
+            @PathVariable String id) {
         return ResponseEntity.ok(menuService.getMenuById(id));
     }
+
+
 }
 
 

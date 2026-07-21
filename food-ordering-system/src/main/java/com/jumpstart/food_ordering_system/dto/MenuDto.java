@@ -1,4 +1,5 @@
 package com.jumpstart.food_ordering_system.dto;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -8,6 +9,7 @@ import lombok.Data;
 import java.math.BigDecimal;
 @AllArgsConstructor
 @Data
+@JsonInclude(JsonInclude.Include.NON_NULL) //n.b
 public class MenuDto {
 
 

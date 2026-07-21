@@ -1,10 +1,10 @@
 package com.jumpstart.food_ordering_system.entity;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-
 import java.util.List;
 
 @Entity
@@ -23,6 +23,7 @@ public class Food_categories {// entity class to represent the db table
     private String name;
 
     @OneToMany(mappedBy = "category", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
     private List<Menu> categories_menu;
 
     public Food_categories(String name) {
